@@ -24,8 +24,10 @@ example (o : EuclideanSphere 2) (k : ℕ) (R : AddCommGrpCat.{0}) :
     singularHomology_map_powerMap_zero_deg o k R⟩
 
 example (K : SSet.{0}) (R : AddCommGrpCat.{0}) (n : ℕ) :
-    (sSetToSingularIso K R n).hom = SSet.homologyMap (sSetTopAdj.unit.app K) R n :=
-  sSetToSingularIso_hom K R n
+    SSet.homologyMap (sSetTopAdj.unit.app K) R n ≫ (sSetToSingularIso K R n).inv =
+      𝟙 (K.homology R n) :=
+  ((sSetToSingularIso_hom K R n).symm =≫ (sSetToSingularIso K R n).inv).trans
+    (sSetToSingularIso K R n).hom_inv_id
 
 example : List Lean.Name := [
   ``quasiIso_chainComplexMap_of_geometricWeakEquivalence,
