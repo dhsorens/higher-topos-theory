@@ -38,9 +38,11 @@ only up to an equivalence of its source; that corrected statement is
   for every geometric morphism from the slice over an empty space.
 - `not_printed_corollary_6_3_5_6`: the printed statement is false.
 
-The slice over an empty Kan complex is equivalent to the point, but it is not a point: its vertices
-are all the empty Kan complexes. So `π*` is not literally constant, and the argument does not
-compare objects. It uses that `π*` identifies parallel edges.
+The comparison is on edges. Two parallel edges of the ∞-category of spaces have parallel images
+under any functor to the slice, and parallel edges of the slice are equal. The two maps from the
+point to the discrete space with two points therefore have the same image, so no `π*` is a
+monomorphism of simplicial sets, and the composition with `π*` is not a left fibration for a
+suitable `Z`.
 
 The counterexample is due to the report in Hub #3571. The criterion by monomorphisms and the test
 in degree one follow the audit of u9lyfish there, and the description of the simplices of the slice
